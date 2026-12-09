@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="m10p_city_lane_dividers">
+    <static>true</static>
+    <link name="paint">
+      <visual name="lane_dividers">
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <mesh><uri>model://m10p_city_lane_dividers/meshes/lane_dividers.dae</uri></mesh>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://m10p_city_lane_dividers/materials/scripts/road_paint.material</uri>
+            <name>M10PCity/YellowCentreLine</name>
+          </script>
+        </material>
+      </visual>
+      <visual name="same_direction_dividers">
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <mesh><uri>model://m10p_city_lane_dividers/meshes/same_direction_dividers.dae</uri></mesh>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://m10p_city_crosswalks/materials/scripts/road_paint.material</uri>
+            <name>M10PCity/WhiteRoadPaint</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

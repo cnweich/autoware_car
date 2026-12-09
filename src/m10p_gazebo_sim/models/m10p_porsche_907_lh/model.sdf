@@ -1,0 +1,654 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="m10p_porsche_907_lh">
+    <static>0</static>
+    <allow_auto_disable>0</allow_auto_disable>
+    <link name="chassis">
+      <inertial>
+        <pose>-.18 0 .37 0 0 0</pose>
+        <mass>600</mass>
+        <inertia>
+          <ixx>142</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>675</iyy>
+          <iyz>0</iyz>
+          <izz>760</izz>
+        </inertia>
+      </inertial>
+      <visual name="body">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/body.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="cabin">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/cabin.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="windows">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/windows.dae</uri>
+          </mesh>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <transparency>.97</transparency>
+      </visual>
+      <visual name="headlamp_glass">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/headlamp_glass.dae</uri>
+          </mesh>
+        </geometry>
+        <cast_shadows>false</cast_shadows>
+        <transparency>.57</transparency>
+      </visual>
+      <collision name="body_collision">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/body_collision.stl</uri>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="roof_mount_pad">
+        <pose>-0.2 0 1.0195 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>.036</radius>
+            <length>.003</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>.11 .11 .11 1</ambient>
+          <diffuse>.13 .13 .13 1</diffuse>
+        </material>
+      </visual>
+      <visual name="windshield_camera_arm">
+        <pose>0.275000 0 0.901900 0 -0.3882408 0</pose>
+        <geometry>
+          <box>
+            <size>0.216082 .014 .008</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.10 .10 .10 1</ambient>
+          <diffuse>.13 .13 .13 1</diffuse>
+        </material>
+      </visual>
+      <visual name="windshield_camera_glass_pad">
+        <pose>.375 0 .9428 0 .40 0</pose>
+        <geometry>
+          <box>
+            <size>.046 .038 .004</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>.10 .10 .10 1</ambient>
+          <diffuse>.13 .13 .13 1</diffuse>
+        </material>
+      </visual>
+    </link>
+    <link name="front_left_knuckle">
+      <pose>1.15 0.732656 0.311473 0 0 0</pose>
+      <inertial>
+        <mass>1</mass>
+        <inertia>
+          <ixx>0.006</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.006</iyy>
+          <iyz>0</iyz>
+          <izz>0.006</izz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="front_left_steer_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>front_left_knuckle</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.01</lower>
+          <upper>1.01</upper>
+        </limit>
+        <dynamics>
+          <damping>.08</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="front_left_wheel">
+      <pose>1.15 0.732656 0.311473 0 0 0</pose>
+      <inertial>
+        <mass>10</mass>
+        <inertia>
+          <ixx>0.297349</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.484628</iyy>
+          <iyz>0</iyz>
+          <izz>0.297349</izz>
+        </inertia>
+      </inertial>
+      <visual name="wheel">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/front_left_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="tire">
+        <pose>0 0 0 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.311329</radius>
+            <length>0.256987</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.95</mu>
+              <mu2>0.95</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>0.0002</min_depth>
+              <kp>1e8</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+    <joint name="front_left_wheel_joint" type="revolute">
+      <parent>front_left_knuckle</parent>
+      <child>front_left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>.02</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="front_right_knuckle">
+      <pose>1.15 -0.732656 0.311473 0 0 0</pose>
+      <inertial>
+        <mass>1</mass>
+        <inertia>
+          <ixx>0.006</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.006</iyy>
+          <iyz>0</iyz>
+          <izz>0.006</izz>
+        </inertia>
+      </inertial>
+    </link>
+    <joint name="front_right_steer_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>front_right_knuckle</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit>
+          <lower>-1.01</lower>
+          <upper>1.01</upper>
+        </limit>
+        <dynamics>
+          <damping>.08</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="front_right_wheel">
+      <pose>1.15 -0.732656 0.311473 0 0 0</pose>
+      <inertial>
+        <mass>10</mass>
+        <inertia>
+          <ixx>0.297349</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.484628</iyy>
+          <iyz>0</iyz>
+          <izz>0.297349</izz>
+        </inertia>
+      </inertial>
+      <visual name="wheel">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/front_right_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="tire">
+        <pose>0 0 0 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.311329</radius>
+            <length>0.256987</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.95</mu>
+              <mu2>0.95</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>0.0002</min_depth>
+              <kp>1e8</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+    <joint name="front_right_wheel_joint" type="revolute">
+      <parent>front_right_knuckle</parent>
+      <child>front_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>.02</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rear_left_wheel">
+      <pose>-1.15 0.678241 0.336473 0 0 0</pose>
+      <inertial>
+        <mass>14</mass>
+        <inertia>
+          <ixx>0.589656</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.792499</iyy>
+          <iyz>0</iyz>
+          <izz>0.589656</izz>
+        </inertia>
+      </inertial>
+      <visual name="wheel">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/rear_left_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="tire">
+        <pose>0 0 0 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.336473</radius>
+            <length>0.407157</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.95</mu>
+              <mu2>0.95</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>0.0002</min_depth>
+              <kp>1e8</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+    <joint name="rear_left_wheel_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>rear_left_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>.02</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="rear_right_wheel">
+      <pose>-1.15 -0.678241 0.336473 0 0 0</pose>
+      <inertial>
+        <mass>14</mass>
+        <inertia>
+          <ixx>0.589656</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.792499</iyy>
+          <iyz>0</iyz>
+          <izz>0.589656</izz>
+        </inertia>
+      </inertial>
+      <visual name="wheel">
+        <geometry>
+          <mesh>
+            <uri>model://m10p_porsche_907_lh/meshes/rear_right_wheel.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <collision name="tire">
+        <pose>0 0 0 1.570796327 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.336473</radius>
+            <length>0.407157</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>0.95</mu>
+              <mu2>0.95</mu2>
+            </ode>
+          </friction>
+          <contact>
+            <ode>
+              <min_depth>0.0002</min_depth>
+              <kp>1e8</kp>
+              <kd>1</kd>
+            </ode>
+          </contact>
+        </surface>
+      </collision>
+    </link>
+    <joint name="rear_right_wheel_joint" type="revolute">
+      <parent>chassis</parent>
+      <child>rear_right_wheel</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-1e16</lower>
+          <upper>1e16</upper>
+        </limit>
+        <dynamics>
+          <damping>.02</damping>
+        </dynamics>
+      </axis>
+    </joint>
+    <link name="laser_link">
+      <pose>-0.2 0 1.041 0 0 0</pose>
+      <visual name="m10p_visual">
+        <geometry>
+          <cylinder>
+            <radius>0.04</radius>
+            <length>0.04</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>1 0.45 0.05 1</ambient>
+          <diffuse>1 0.45 0.05 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="m10p_lidar" type="ray">
+        <always_on>1</always_on>
+        <visualize>0</visualize>
+        <update_rate>12</update_rate>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>1637</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14159265</min_angle>
+              <max_angle>3.14159265</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <min_angle>0</min_angle>
+              <max_angle>0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>30.0</max>
+            <resolution>0.001</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </ray>
+        <plugin name="m10p_ros_laser" filename="libgazebo_ros_laser.so">
+          <topicName>/sensing/lidar/front/scan</topicName>
+          <frameName>laser_link</frameName>
+        </plugin>
+      </sensor>
+      <self_collide>0</self_collide>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertia>
+          <ixx>0.000112</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.000112</iyy>
+          <iyz>0</iyz>
+          <izz>0.000168</izz>
+        </inertia>
+        <mass>0.21</mass>
+      </inertial>
+      <enable_wind>0</enable_wind>
+      <kinematic>0</kinematic>
+    </link>
+    <joint name="laser_joint" type="fixed">
+      <parent>chassis</parent>
+      <child>laser_link</child>
+    </joint>
+    <link name="front_camera_link">
+      <pose>0.205 0 0.86 0 -0.031415927 0</pose>
+      <inertial>
+        <pose>-0.025 0 -0.009 0 0 0</pose>
+        <mass>0.025</mass>
+        <inertia>
+          <ixx>0.0000075</ixx>
+          <iyy>0.0000060</iyy>
+          <izz>0.0000117</izz>
+        </inertia>
+      </inertial>
+      <visual name="camera_housing">
+        <pose>-0.025 0 -0.009 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.048 0.056 0.022</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.07 0.07 0.07 1</ambient>
+          <diffuse>0.10 0.10 0.10 1</diffuse>
+        </material>
+      </visual>
+      <sensor name="windshield_rgb" type="camera">
+        <always_on>false</always_on>
+        <visualize>false</visualize>
+        <update_rate>15</update_rate>
+        <camera>
+          <horizontal_fov>0.907571211</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>360</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip>
+            <near>0.08</near>
+            <far>150</far>
+          </clip>
+        </camera>
+        <plugin name="windshield_camera" filename="libm10p_windshield_camera.so">
+          <rosNamespace>/sensing/camera/front</rosNamespace>
+          <paceWithPhysics>true</paceWithPhysics>
+          <frameName>front_camera_optical_frame</frameName>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="windshield_camera_mount" type="fixed">
+      <parent>chassis</parent>
+      <child>front_camera_link</child>
+    </joint>
+    <link name="depth_camera_link">
+      <pose>2.45 0 0.9 0 0 0</pose>
+      <sensor name="depth_camera_sensor" type="depth">
+        <always_on>0</always_on>
+        <update_rate>10</update_rate>
+        <visualize>1</visualize>
+        <camera>
+          <horizontal_fov>1.92</horizontal_fov>
+          <image>
+            <width>640</width>
+            <height>480</height>
+            <format>B8G8R8</format>
+          </image>
+          <depth_camera>
+            <output>depths</output>
+          </depth_camera>
+          <clip>
+            <near>0.1</near>
+            <far>20</far>
+          </clip>
+          <noise>
+            <type>gaussian</type>
+            <mean>0</mean>
+            <stddev>0.007</stddev>
+          </noise>
+        </camera>
+        <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+          <robotNamespace>sensing/camera</robotNamespace>
+          <cameraName>traffic_light</cameraName>
+          <frameName>traffic_light_left_camera/camera_link</frameName>
+          <imageTopicName>image_raw</imageTopicName>
+          <cameraInfoTopicName>camera_info</cameraInfoTopicName>
+          <updateRate>10.0</updateRate>
+        </plugin>
+      </sensor>
+      <self_collide>0</self_collide>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertia>
+          <ixx>1</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1</iyy>
+          <iyz>0</iyz>
+          <izz>1</izz>
+        </inertia>
+        <mass>1</mass>
+      </inertial>
+      <enable_wind>0</enable_wind>
+      <kinematic>0</kinematic>
+    </link>
+    <joint name="depth_camera_joint" type="fixed">
+      <parent>chassis</parent>
+      <child>depth_camera_link</child>
+    </joint>
+    <link name="imu_link">
+      <pose relative_to="chassis">-.18 0 .37 0 0 0</pose>
+      <visual name="visual_box">
+        <geometry>
+          <box>
+            <size>0.05 0.05 0.05</size>
+          </box>
+        </geometry>
+      </visual>
+      <collision name="collision_box">
+        <geometry>
+          <box>
+            <size>0.05 0.05 0.05</size>
+          </box>
+        </geometry>
+        <laser_retro>100</laser_retro>
+        <max_contacts>10</max_contacts>
+        <surface>
+          <contact>
+            <ode />
+          </contact>
+          <bounce />
+          <friction>
+            <torsional>
+              <ode />
+            </torsional>
+            <ode />
+          </friction>
+        </surface>
+      </collision>
+      <sensor name="imu_sensor" type="imu">
+        <always_on>1</always_on>
+        <update_rate>100</update_rate>
+        <visualize>1</visualize>
+        <topic>__default_topic__</topic>
+        <plugin name="imu" filename="libgazebo_ros_imu_sensor.so">
+          <robotNamespace>m10p_nav</robotNamespace>
+          <topicName>/sensing/imu/raw</topicName>
+          <frameName>imu_link</frameName>
+          <updateRateHZ>100.0</updateRateHZ>
+          <gaussianNoise>0.00</gaussianNoise>
+          <xyzOffset>0 0 0</xyzOffset>
+          <rpyOffset>0 0 0</rpyOffset>
+          <initialOrientationAsReference>0</initialOrientationAsReference>
+        </plugin>
+        <imu />
+      </sensor>
+      <self_collide>0</self_collide>
+      <inertial>
+        <pose>0 0 0 0 -0 0</pose>
+        <inertia>
+          <ixx>1</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>1</iyy>
+          <iyz>0</iyz>
+          <izz>1</izz>
+        </inertia>
+        <mass>1</mass>
+      </inertial>
+      <enable_wind>0</enable_wind>
+      <kinematic>0</kinematic>
+    </link>
+    <joint name="imu_joint" type="fixed">
+      <parent>chassis</parent>
+      <child>imu_link</child>
+    </joint>
+    <plugin name="ackermann_drive" filename="libm10p_ackermann_drive.so">
+      <update_rate>100.0</update_rate>
+      <command_timeout>1.0</command_timeout>
+      <front_left_joint>front_left_steer_joint</front_left_joint>
+      <front_right_joint>front_right_steer_joint</front_right_joint>
+      <rear_left_joint>rear_left_wheel_joint</rear_left_joint>
+      <rear_right_joint>rear_right_wheel_joint</rear_right_joint>
+      <rear_differential>true</rear_differential>
+      <max_steer>0.79</max_steer>
+      <max_speed>5.0</max_speed>
+      <left_steering_pid_gain>4500 0 8</left_steering_pid_gain>
+      <left_steering_i_range>0 0</left_steering_i_range>
+      <right_steering_pid_gain>4500 0 8</right_steering_pid_gain>
+      <right_steering_i_range>0 0</right_steering_i_range>
+      <linear_velocity_pid_gain>1000 0 1</linear_velocity_pid_gain>
+      <linear_velocity_i_range>0 0</linear_velocity_i_range>
+      <publish_distance>1</publish_distance>
+      <odometry_frame>odom</odometry_frame>
+      <robot_base_frame>base_link</robot_base_frame>
+    </plugin>
+    <plugin name="wheel_states" filename="libgazebo_ros_joint_state_publisher.so">
+      <robotNamespace>/</robotNamespace>
+      <jointName>front_left_steer_joint,front_left_wheel_joint,front_right_steer_joint,front_right_wheel_joint,rear_left_wheel_joint,rear_right_wheel_joint</jointName>
+      <updateRate>30</updateRate>
+    </plugin>
+  </model>
+</sdf>

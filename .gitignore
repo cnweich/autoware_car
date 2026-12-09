@@ -1,0 +1,19 @@
+# ROS 1 catkin output
+/build/
+/devel/
+
+# Local third-party Python runtime
+/third_party/rda_python/
+
+# Generated ROS map_server maps
+/src/simple_nav_planner/maps/*.pgm
+/src/simple_nav_planner/maps/*.png
+/src/simple_nav_planner/maps/*.yaml
+!/src/simple_nav_planner/maps/m10p_city_full.pgm
+!/src/simple_nav_planner/maps/m10p_city_full.yaml
+
+# Python output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/

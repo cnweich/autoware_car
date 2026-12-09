@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="m10p_city_crosswalks">
+    <static>true</static>
+    <link name="paint">
+      <visual name="crosswalks">
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <mesh><uri>model://m10p_city_crosswalks/meshes/crosswalks.dae</uri></mesh>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://m10p_city_crosswalks/materials/scripts/road_paint.material</uri>
+            <name>M10PCity/WhiteRoadPaint</name>
+          </script>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

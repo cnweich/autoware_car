@@ -1,0 +1,96 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="pier">
+    <static>true</static>
+    <link name="link">
+      <pose>0 0 7.457472766 0 0 0</pose>
+      <collision name='collision_exact_visual_mesh'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://pier/meshes/pier.dae</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact><ode/></contact>
+          <friction><ode/><torsional><ode/></torsional></friction>
+          <bounce/>
+        </surface>
+        <max_contacts>10</max_contacts>
+      </collision>
+<collision name="collision_pillar1">
+        <pose>2.765798126 0.839949044 -2.649199172 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.526207228 0.526207228 9.616546934</size>
+          </box>
+        </geometry>
+      </collision>
+<collision name="collision_pillar3">
+        <pose>2.765798126 10.602651388 -2.649199172 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.526207228 0.526207228 9.616546934</size>
+          </box>
+        </geometry>
+      </collision>
+<collision name="collision_pillar5">
+        <pose>2.765798126 21.976791962 -2.649199172 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.526207228 0.526207228 9.616546934</size>
+          </box>
+        </geometry>
+      </collision>
+
+<collision name="collision_pillar7">
+        <pose>-2.765798126 5.15329932 -2.649199172 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.526207228 0.526207228 9.616546934</size>
+          </box>
+        </geometry>
+      </collision>
+<collision name="collision_pillar9">
+        <pose>-2.765798126 16.597281512 -2.649199172 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.526207228 0.526207228 9.616546934</size>
+          </box>
+        </geometry>
+      </collision>
+<collision name="collision_beam1">
+        <pose>0 0.303861978 0.079695294 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>6.28904 0.526207228 0.526207228</size>
+          </box>
+        </geometry>
+      </collision>
+<collision name="collision_beam3">
+        <pose>0 10.066563814 0.079695294 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>6.28904 0.526207228 0.526207228</size>
+          </box>
+        </geometry>
+      </collision>
+<collision name="collision_beam5">
+        <pose>0 21.440703626 0.079695294 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>6.28904 0.526207228 0.526207228</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://pier/meshes/pier.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

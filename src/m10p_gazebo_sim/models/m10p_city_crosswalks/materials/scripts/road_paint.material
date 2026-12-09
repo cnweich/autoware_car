@@ -1,0 +1,12 @@
+material M10PCity/WhiteRoadPaint
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.85 0.85 0.85
+      diffuse 0.97 0.97 0.97 1
+      depth_bias 4
+    }
+  }
+}

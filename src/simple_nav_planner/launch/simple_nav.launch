@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Directed lane or Hybrid A* reference + official RDA MPC/ADMM planner node. The RDA Python
+       dependencies live in <workspace>/third_party/rda_python and are
+       prepended to PYTHONPATH without changing the ROS Python environment. -->
+  <arg name="params_file" default="$(find simple_nav_planner)/config/simple_nav.yaml"/>
+
+  <arg name="global_planner" default="right_lane"/>
+  <arg name="map_file" default=""/>
+  <arg name="publish_road_surface" default="true"/>
+
+  <node if="$(arg publish_road_surface)" pkg="m10p_gazebo_sim"
+        type="road_surface_marker.py" name="road_surface_marker">
+    <param name="world_file" value="$(find m10p_gazebo_sim)/worlds/m10p_nav_city.world"/>
+    <param name="planner_config" value="$(arg params_file)"/>
+    <param name="map_file" type="str" value="$(arg map_file)"/>
+  </node>
+
+  <node pkg="simple_nav_planner" type="simple_nav_planner_node"
+        name="simple_nav_planner" output="screen">
+    <env name="PYTHONPATH"
+         value="$(find simple_nav_planner)/../../third_party/rda_python:$(optenv PYTHONPATH)"/>
+    <!-- Inside <node>: loaded into the node's private namespace. -->
+    <rosparam file="$(find m10p_gazebo_sim)/models/m10p_porsche_907_lh/navigation_geometry.yaml"/>
+    <rosparam file="$(arg params_file)"/>
+    <param name="shoulder_vehicle_model" value="$(find m10p_gazebo_sim)/models/m10p_porsche_907_lh/model.sdf"/>
+    <param name="global_planner" value="$(arg global_planner)"/>
+    <param name="map_file" type="str" value="$(arg map_file)"/>
+  </node>
+</launch>

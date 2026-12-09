@@ -1,0 +1,29 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="law_office">
+    <static>true</static>
+    <link name="link">
+      <collision name='collision_exact_visual_mesh'>
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://law_office/meshes/law_office.dae</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact><ode/></contact>
+          <friction><ode/><torsional><ode/></torsional></friction>
+          <bounce/>
+        </surface>
+        <max_contacts>10</max_contacts>
+      </collision>
+<visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://law_office/meshes/law_office.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

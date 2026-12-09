@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8"?>
+<COLLADA xmlns="http://www.collada.org/2005/11/COLLADASchema" version="1.4.1">
+  <asset>
+    <created>2026-12-07T00:00:00Z</created><modified>2026-12-08T00:00:00Z</modified>
+    <unit name="metre" meter="1"/><up_axis>Z_UP</up_axis>
+  </asset>
+  <library_effects><effect id="white_fx"><profile_COMMON><technique sid="common">
+    <lambert><ambient><color>0.85 0.85 0.85 1</color></ambient><diffuse><color>1 1 1 1</color></diffuse></lambert>
+  </technique></profile_COMMON></effect></library_effects>
+  <library_materials><material id="white"><instance_effect url="#white_fx"/></material></library_materials>
+  <!-- GB 5768.3-2025, section 5.8. Local X follows traffic. Each stripe is
+       3.0 m by 0.40 m. The clear spacing is 0.60 m and each edge inset is 0.50 m. -->
+  <!-- Each crossing has a distinct geometry ID for Gazebo Classic. Adjust
+       its road position and heading in library_visual_scenes below. -->
+  <library_geometries>
+    <geometry id="upper_centre_stripes">
+      <mesh>
+        <source id="upper_centre_stripes_positions">
+          <float_array id="upper_centre_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#upper_centre_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="upper_centre_stripes_normals">
+          <float_array id="upper_centre_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#upper_centre_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="upper_centre_stripes_vertices"><input semantic="POSITION" source="#upper_centre_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#upper_centre_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#upper_centre_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="north_junction_west_side_stripes">
+      <mesh>
+        <source id="north_junction_west_side_stripes_positions">
+          <float_array id="north_junction_west_side_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#north_junction_west_side_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="north_junction_west_side_stripes_normals">
+          <float_array id="north_junction_west_side_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#north_junction_west_side_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="north_junction_west_side_stripes_vertices"><input semantic="POSITION" source="#north_junction_west_side_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#north_junction_west_side_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#north_junction_west_side_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="north_junction_south_arm_stripes">
+      <mesh>
+        <source id="north_junction_south_arm_stripes_positions">
+          <float_array id="north_junction_south_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#north_junction_south_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="north_junction_south_arm_stripes_normals">
+          <float_array id="north_junction_south_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#north_junction_south_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="north_junction_south_arm_stripes_vertices"><input semantic="POSITION" source="#north_junction_south_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#north_junction_south_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#north_junction_south_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="north_junction_north_arm_stripes">
+      <mesh>
+        <source id="north_junction_north_arm_stripes_positions">
+          <float_array id="north_junction_north_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#north_junction_north_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="north_junction_north_arm_stripes_normals">
+          <float_array id="north_junction_north_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#north_junction_north_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="north_junction_north_arm_stripes_vertices"><input semantic="POSITION" source="#north_junction_north_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#north_junction_north_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#north_junction_north_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="north_junction_west_arm_stripes">
+      <mesh>
+        <source id="north_junction_west_arm_stripes_positions">
+          <float_array id="north_junction_west_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#north_junction_west_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="north_junction_west_arm_stripes_normals">
+          <float_array id="north_junction_west_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#north_junction_west_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="north_junction_west_arm_stripes_vertices"><input semantic="POSITION" source="#north_junction_west_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#north_junction_west_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#north_junction_west_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="north_junction_east_arm_stripes">
+      <mesh>
+        <source id="north_junction_east_arm_stripes_positions">
+          <float_array id="north_junction_east_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#north_junction_east_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="north_junction_east_arm_stripes_normals">
+          <float_array id="north_junction_east_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#north_junction_east_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="north_junction_east_arm_stripes_vertices"><input semantic="POSITION" source="#north_junction_east_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#north_junction_east_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#north_junction_east_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="north_junction_east_side_stripes">
+      <mesh>
+        <source id="north_junction_east_side_stripes_positions">
+          <float_array id="north_junction_east_side_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#north_junction_east_side_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="north_junction_east_side_stripes_normals">
+          <float_array id="north_junction_east_side_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#north_junction_east_side_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="north_junction_east_side_stripes_vertices"><input semantic="POSITION" source="#north_junction_east_side_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#north_junction_east_side_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#north_junction_east_side_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="south_junction_west_side_stripes">
+      <mesh>
+        <source id="south_junction_west_side_stripes_positions">
+          <float_array id="south_junction_west_side_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#south_junction_west_side_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="south_junction_west_side_stripes_normals">
+          <float_array id="south_junction_west_side_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#south_junction_west_side_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="south_junction_west_side_stripes_vertices"><input semantic="POSITION" source="#south_junction_west_side_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#south_junction_west_side_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#south_junction_west_side_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="south_junction_south_arm_stripes">
+      <mesh>
+        <source id="south_junction_south_arm_stripes_positions">
+          <float_array id="south_junction_south_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#south_junction_south_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="south_junction_south_arm_stripes_normals">
+          <float_array id="south_junction_south_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#south_junction_south_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="south_junction_south_arm_stripes_vertices"><input semantic="POSITION" source="#south_junction_south_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#south_junction_south_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#south_junction_south_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="south_junction_north_arm_stripes">
+      <mesh>
+        <source id="south_junction_north_arm_stripes_positions">
+          <float_array id="south_junction_north_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#south_junction_north_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="south_junction_north_arm_stripes_normals">
+          <float_array id="south_junction_north_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#south_junction_north_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="south_junction_north_arm_stripes_vertices"><input semantic="POSITION" source="#south_junction_north_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#south_junction_north_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#south_junction_north_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="south_junction_west_arm_stripes">
+      <mesh>
+        <source id="south_junction_west_arm_stripes_positions">
+          <float_array id="south_junction_west_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#south_junction_west_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="south_junction_west_arm_stripes_normals">
+          <float_array id="south_junction_west_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#south_junction_west_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="south_junction_west_arm_stripes_vertices"><input semantic="POSITION" source="#south_junction_west_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#south_junction_west_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#south_junction_west_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="south_junction_east_arm_stripes">
+      <mesh>
+        <source id="south_junction_east_arm_stripes_positions">
+          <float_array id="south_junction_east_arm_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#south_junction_east_arm_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="south_junction_east_arm_stripes_normals">
+          <float_array id="south_junction_east_arm_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#south_junction_east_arm_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="south_junction_east_arm_stripes_vertices"><input semantic="POSITION" source="#south_junction_east_arm_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#south_junction_east_arm_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#south_junction_east_arm_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="south_junction_east_side_stripes">
+      <mesh>
+        <source id="south_junction_east_side_stripes_positions">
+          <float_array id="south_junction_east_side_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#south_junction_east_side_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="south_junction_east_side_stripes_normals">
+          <float_array id="south_junction_east_side_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#south_junction_east_side_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="south_junction_east_side_stripes_vertices"><input semantic="POSITION" source="#south_junction_east_side_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#south_junction_east_side_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#south_junction_east_side_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+    <geometry id="lower_centre_stripes">
+      <mesh>
+        <source id="lower_centre_stripes_positions">
+          <float_array id="lower_centre_stripes_xyz" count="84">
+          -1.5 -3.2 0  1.5 -3.2 0  1.5 -2.8 0  -1.5 -2.8 0
+          -1.5 -2.2 0  1.5 -2.2 0  1.5 -1.8 0  -1.5 -1.8 0
+          -1.5 -1.2 0  1.5 -1.2 0  1.5 -0.8 0  -1.5 -0.8 0
+          -1.5 -0.2 0  1.5 -0.2 0  1.5 0.2 0  -1.5 0.2 0
+          -1.5 0.8 0  1.5 0.8 0  1.5 1.2 0  -1.5 1.2 0
+          -1.5 1.8 0  1.5 1.8 0  1.5 2.2 0  -1.5 2.2 0
+          -1.5 2.8 0  1.5 2.8 0  1.5 3.2 0  -1.5 3.2 0
+          </float_array>
+          <technique_common><accessor source="#lower_centre_stripes_xyz" count="28" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <source id="lower_centre_stripes_normals">
+          <float_array id="lower_centre_stripes_normal_xyz" count="3">0 0 1</float_array>
+          <technique_common><accessor source="#lower_centre_stripes_normal_xyz" count="1" stride="3">
+            <param name="X" type="float"/><param name="Y" type="float"/><param name="Z" type="float"/>
+          </accessor></technique_common>
+        </source>
+        <vertices id="lower_centre_stripes_vertices"><input semantic="POSITION" source="#lower_centre_stripes_positions"/></vertices>
+        <triangles count="14" material="paint">
+          <input semantic="VERTEX" source="#lower_centre_stripes_vertices" offset="0"/>
+          <input semantic="NORMAL" source="#lower_centre_stripes_normals" offset="1"/>
+          <p>
+          0 0 1 0 2 0 0 0 2 0 3 0
+          4 0 5 0 6 0 4 0 6 0 7 0
+          8 0 9 0 10 0 8 0 10 0 11 0
+          12 0 13 0 14 0 12 0 14 0 15 0
+          16 0 17 0 18 0 16 0 18 0 19 0
+          20 0 21 0 22 0 20 0 22 0 23 0
+          24 0 25 0 26 0 24 0 26 0 27 0
+          </p>
+        </triangles>
+      </mesh>
+    </geometry>
+  </library_geometries>
+  <library_visual_scenes>
+    <visual_scene id="city_crosswalks">
+      <node id="upper_centre" name="upper_centre">
+        <translate>104.6 0 0.018</translate><rotate>0 0 1 0</rotate>
+        <instance_geometry url="#upper_centre_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="north_junction_west_side" name="north_junction_west_side">
+        <translate>45 39 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#north_junction_west_side_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="north_junction_south_arm" name="north_junction_south_arm">
+        <translate>39.6 0 0.018</translate><rotate>0 0 1 0</rotate>
+        <instance_geometry url="#north_junction_south_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="north_junction_north_arm" name="north_junction_north_arm">
+        <translate>50.4 0 0.018</translate><rotate>0 0 1 0</rotate>
+        <instance_geometry url="#north_junction_north_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="north_junction_west_arm" name="north_junction_west_arm">
+        <translate>45 5.9 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#north_junction_west_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="north_junction_east_arm" name="north_junction_east_arm">
+        <translate>45 -5.9 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#north_junction_east_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="north_junction_east_side" name="north_junction_east_side">
+        <translate>45 -39 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#north_junction_east_side_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="south_junction_west_side" name="south_junction_west_side">
+        <translate>-15 39 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#south_junction_west_side_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="south_junction_south_arm" name="south_junction_south_arm">
+        <translate>-20.4 0 0.018</translate><rotate>0 0 1 0</rotate>
+        <instance_geometry url="#south_junction_south_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="south_junction_north_arm" name="south_junction_north_arm">
+        <translate>-9.6 0 0.018</translate><rotate>0 0 1 0</rotate>
+        <instance_geometry url="#south_junction_north_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="south_junction_west_arm" name="south_junction_west_arm">
+        <translate>-15 5.9 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#south_junction_west_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="south_junction_east_arm" name="south_junction_east_arm">
+        <translate>-15 -5.9 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#south_junction_east_arm_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="south_junction_east_side" name="south_junction_east_side">
+        <translate>-15 -39 0.013</translate><rotate>0 0 1 90</rotate>
+        <instance_geometry url="#south_junction_east_side_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+      <node id="lower_centre" name="lower_centre">
+        <translate>-39.6 0 0.018</translate><rotate>0 0 1 0</rotate>
+        <instance_geometry url="#lower_centre_stripes">
+          <bind_material><technique_common><instance_material symbol="paint" target="#white"/></technique_common></bind_material>
+        </instance_geometry>
+      </node>
+    </visual_scene>
+  </library_visual_scenes>
+  <scene><instance_visual_scene url="#city_crosswalks"/></scene>
+</COLLADA>

@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<launch>
+  <!-- Localization + navigation entry: Gazebo + M10P + map_server (saved
+       PGM/YAML) + amcl + the selected global planner and RDA + RViz. Set the initial pose
+       with RViz's 2D Pose Estimate, or rely on the spawn-pose defaults
+       below. -->
+  <arg name="city_map" value="$(find simple_nav_planner)/maps/m10p_city_full.yaml"/>
+  <arg name="map_file" default="$(arg city_map)"/>
+  <arg name="known_spawn" default="$(eval arg('map_file') == arg('city_map'))"/>
+  <arg name="gui" default="true"/>
+  <arg name="global_planner" default="right_lane"/>
+  <arg name="params_file" default="$(find simple_nav_planner)/config/simple_nav.yaml"/>
+  <arg name="rviz" default="true"/>
+  <arg name="camera" default="false"/>
+  <arg name="libgl_always_software" default="1"/>
+
+  <param name="/use_sim_time" value="true"/>
+
+  <include file="$(find m10p_gazebo_sim)/launch/simulation.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="rviz" value="false"/>
+    <arg name="camera" value="$(arg camera)"/>
+    <arg name="map_file" value="$(arg map_file)"/>
+    <arg name="planner_config" value="$(arg params_file)"/>
+    <arg name="gui_required" value="false"/>
+    <arg name="libgl_always_software" value="$(arg libgl_always_software)"/>
+  </include>
+
+  <node pkg="map_server" type="map_server" name="map_server"
+        args="$(arg map_file)"/>
+
+  <node pkg="amcl" type="amcl" name="amcl" output="screen">
+    <remap from="scan" to="/sensing/lidar/front/scan"/>
+    <param name="use_map_topic" value="true"/>
+    <param name="odom_frame_id" value="odom"/>
+    <param name="base_frame_id" value="base_link"/>
+    <param name="global_frame_id" value="map"/>
+    <!-- The simulator publishes the rigid-body world pose as odometry. Use
+         the corrected variance model with small, nonzero process noise. -->
+    <param name="odom_model_type" value="diff-corrected"/>
+    <param name="odom_alpha1" value="0.000001"/>
+    <param name="odom_alpha2" value="0.00000001"/>
+    <param name="odom_alpha3" value="0.000001"/>
+    <param name="odom_alpha4" value="0.000001"/>
+    <param name="laser_model_type" value="likelihood_field"/>
+    <param name="laser_max_range" value="30.0"/>
+    <param name="laser_likelihood_max_dist" value="2.0"/>
+    <!-- 1637-point scan; the default of 30 beams undersamples badly. -->
+    <param name="laser_max_beams" value="200"/>
+    <param name="min_particles" value="500"/>
+    <param name="max_particles" value="3000"/>
+    <param name="kld_err" value="0.05"/>
+    <param name="kld_z" value="0.99"/>
+    <param name="update_min_d" value="0.2"/>
+    <param name="update_min_a" value="0.5"/>
+    <param name="resample_interval" value="1"/>
+    <param name="transform_tolerance" value="0.3"/>
+    <param name="recovery_alpha_slow" value="0.0"/>
+    <param name="recovery_alpha_fast" value="0.0"/>
+    <!-- Vehicle model/base_link spawn pose from m10p_nav_city.world, yaw 0.
+         RViz's 2D Pose Estimate can override this at any time. -->
+    <param name="initial_pose_x" value="-45.2"/>
+    <param name="initial_pose_y" value="0.3"/>
+    <param name="initial_pose_a" value="0.0"/>
+    <!-- Only the world-registered city map has a surveyed spawn pose.
+         A later 2D Pose Estimate supplies its own covariance as usual. -->
+    <rosparam if="$(arg known_spawn)">
+      initial_cov_xx: 0.0004
+      initial_cov_yy: 0.0004
+      initial_cov_aa: 0.000003
+    </rosparam>
+    <rosparam unless="$(arg known_spawn)">
+      initial_cov_xx: 0.25
+      initial_cov_yy: 0.25
+      initial_cov_aa: 0.068538919452
+    </rosparam>
+  </node>
+
+  <include file="$(find simple_nav_planner)/launch/simple_nav.launch">
+    <arg name="global_planner" value="$(arg global_planner)"/>
+    <arg name="map_file" value="$(arg map_file)"/>
+    <arg name="params_file" value="$(arg params_file)"/>
+    <arg name="publish_road_surface" value="false"/>
+  </include>
+
+  <node pkg="rviz" type="rviz" name="rviz"
+        args="-d $(find m10p_gazebo_sim)/rviz/mapping.rviz"
+        if="$(arg rviz)" output="screen"/>
+</launch>

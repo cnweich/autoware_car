@@ -1,0 +1,8 @@
+# Footprint in metres from the CAD wheelbase midpoint. +X is forward.
+wheelbase: 2.3
+rear_axle_offset: 1.15
+vehicle_length: 4.737372
+vehicle_width: 1.823844
+vehicle_front_extent: 2.160654
+vehicle_rear_extent: 2.576718
+vehicle_half_width: 0.911922

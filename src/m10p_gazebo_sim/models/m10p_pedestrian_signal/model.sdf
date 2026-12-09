@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="pedestrian_signal_head">
+    <static>true</static>
+    <link name="housing">
+      <collision name="cabinet">
+        <pose>0 0 0.3175 0 0 0</pose>
+        <geometry><box><size>0.31 0.16 0.635</size></box></geometry>
+      </collision>
+      <visual name="display">
+        <geometry><mesh><uri>model://m10p_pedestrian_signal/meshes/pedestrian_head.dae</uri></mesh></geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

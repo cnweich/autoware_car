@@ -1,0 +1,217 @@
+<?xml version="1.0"?>
+<robot name="m10p_porsche_907_lh">
+  <link name="base_link">
+    <visual name="body">
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/body.dae" />
+      </geometry>
+    </visual>
+    <visual name="windows">
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/windows.dae" />
+      </geometry>
+    </visual>
+    <visual name="headlamp_glass">
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/headlamp_glass.dae" />
+      </geometry>
+    </visual>
+    <visual name="cabin">
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/cabin.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/body_collision.stl" />
+      </geometry>
+    </collision>
+    <visual name="windshield_camera_arm">
+      <origin xyz="0.275000 0 0.901900" rpy="0 -0.3882408 0" />
+      <geometry>
+        <box size="0.216082 .014 .008" />
+      </geometry>
+      <material name="windshield_camera_arm_rubber">
+        <color rgba=".13 .13 .13 1" />
+      </material>
+    </visual>
+    <visual name="windshield_camera_glass_pad">
+      <origin xyz=".375 0 .9428" rpy="0 .40 0" />
+      <geometry>
+        <box size=".046 .038 .004" />
+      </geometry>
+      <material name="windshield_camera_glass_pad_rubber">
+        <color rgba=".13 .13 .13 1" />
+      </material>
+    </visual>
+    <visual name="roof_mount_pad">
+      <origin xyz="-.2 0 1.0195" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius=".036" length=".003" />
+      </geometry>
+      <material name="roof_mount_pad_rubber">
+        <color rgba=".13 .13 .13 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="front_left_knuckle" />
+  <joint name="front_left_steer_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_left_knuckle" />
+    <origin xyz="1.15 0.732656 0.311473" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.01" upper="1.01" effort="1500" velocity="4" />
+  </joint>
+  <link name="front_left_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/front_left_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570796327 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder radius="0.311329" length="0.256987" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="front_left_knuckle" />
+    <child link="front_left_wheel" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="front_right_knuckle" />
+  <joint name="front_right_steer_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="front_right_knuckle" />
+    <origin xyz="1.15 -0.732656 0.311473" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.01" upper="1.01" effort="1500" velocity="4" />
+  </joint>
+  <link name="front_right_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/front_right_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570796327 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder radius="0.311329" length="0.256987" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="front_right_knuckle" />
+    <child link="front_right_wheel" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="rear_left_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/rear_left_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570796327 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder radius="0.336473" length="0.407157" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_left_wheel" />
+    <origin xyz="-1.15 0.678241 0.336473" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <link name="rear_right_wheel">
+    <visual>
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/m10p_porsche_907_lh/meshes/rear_right_wheel.dae" />
+      </geometry>
+    </visual>
+    <collision>
+      <origin rpy="1.570796327 0 0" xyz="0 0 0" />
+      <geometry>
+        <cylinder radius="0.336473" length="0.407157" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_right_wheel" />
+    <origin xyz="-1.15 -0.678241 0.336473" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+  </joint>
+  <material name="lidar_orange">
+    <color rgba="1.0 0.45 0.05 1.0" />
+  </material>
+  <link name="laser_link">
+    <inertial>
+      <mass value="0.21" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <inertia ixx="0.000112" ixy="0" ixz="0" iyy="0.000112" iyz="0" izz="0.000168" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.04" />
+      </geometry>
+      <material name="lidar_orange" />
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.04" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="m10p_mount" type="fixed">
+    <parent link="base_link" />
+    <child link="laser_link" />
+    <origin xyz="-0.2 0 1.041" rpy="0 0 0" />
+  </joint>
+  <link name="front_camera_link">
+    <visual>
+      <origin xyz="-0.025 0 -0.009" />
+      <geometry>
+        <box size="0.048 0.056 0.022" />
+      </geometry>
+      <material name="camera_housing">
+        <color rgba="0.10 0.10 0.10 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="windshield_camera_mount" type="fixed">
+    <parent link="base_link" />
+    <child link="front_camera_link" />
+    <origin xyz="0.205 0 0.86" rpy="0 -0.031415927 0" />
+  </joint>
+  <link name="front_camera_optical_frame" />
+  <joint name="front_camera_optical_joint" type="fixed">
+    <parent link="front_camera_link" />
+    <child link="front_camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+  </joint>
+  <link name="depth_camera_link" />
+  <joint name="depth_camera_link_mount" type="fixed">
+    <parent link="base_link" />
+    <child link="depth_camera_link" />
+    <origin xyz="2.45 0 0.9" rpy="0 0 0" />
+  </joint>
+  <link name="traffic_light_left_camera/camera_link" />
+  <joint name="traffic_light_left_camera_camera_link_mount" type="fixed">
+    <parent link="depth_camera_link" />
+    <child link="traffic_light_left_camera/camera_link" />
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327" />
+  </joint>
+  <link name="imu_link" />
+  <joint name="imu_link_mount" type="fixed">
+    <parent link="base_link" />
+    <child link="imu_link" />
+    <origin xyz="-.18 0 .37" rpy="0 0 0" />
+  </joint>
+</robot>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <model name="m10p_city_lawns">
+    <static>true</static>
+    <link name="ground">
+      <visual name="grass">
+        <pose>0 0 0.003 0 0 0</pose>
+        <cast_shadows>false</cast_shadows>
+        <geometry>
+          <mesh><uri>model://m10p_city_lawns/meshes/lawns.dae</uri></mesh>
+        </geometry>
+        <material>
+          <script>
+            <uri>file://media/materials/scripts/gazebo.material</uri>
+            <name>Gazebo/Grass</name>
+          </script>
+        </material>
+        <plugin name="city_lighting" filename="libm10p_city_lighting.so"/>
+      </visual>
+    </link>
+  </model>
+</sdf>

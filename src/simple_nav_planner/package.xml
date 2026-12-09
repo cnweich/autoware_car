@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>simple_nav_planner</name>
+  <version>1.0.0</version>
+  <description>Directed right-lane references, Hybrid A* and official RDA local planning for ROS 1 Noetic.</description>
+  <maintainer email="local@example.com">local</maintainer>
+  <license>GPL-2.0-only</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <depend>tf2_ros</depend>
+
+  <exec_depend>m10p_gazebo_sim</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-shapely</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-scipy</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+  </export>
+</package>

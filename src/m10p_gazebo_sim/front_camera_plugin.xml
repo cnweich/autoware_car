@@ -1,0 +1,7 @@
+<library path="lib/libm10p_front_camera_panel">
+  <class name="m10p_gazebo_sim/FrontCamera"
+         type="m10p_gazebo_sim::FrontCameraPanel"
+         base_class_type="rviz::Panel">
+    <description>Switch the windshield camera on or off and show its live forward view.</description>
+  </class>
+</library>

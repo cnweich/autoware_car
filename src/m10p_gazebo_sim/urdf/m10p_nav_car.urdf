@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<robot name="m10p_nav_car">
+  <material name="body_blue">
+    <color rgba="0.12 0.34 0.70 1.0"/>
+  </material>
+  <material name="lidar_orange">
+    <color rgba="1.0 0.45 0.05 1.0"/>
+  </material>
+
+  <link name="base_link">
+    <!-- Complete low-roof Prius mesh: 4.62 x 2.01 m, roof z=0.98 m.
+         Vertical scaling is centred on the 0.30 m wheel axis. -->
+    <visual name="low_roof_prius">
+      <origin xyz="0 0 0.134205515" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/prius_hybrid/meshes/Hybrid.obj"
+              scale="0.01 0.01 0.005526483"/>
+      </geometry>
+    </visual>
+    <collision name="low_roof_prius_collision">
+      <origin xyz="0 0 0.134205515" rpy="0 0 1.570796"/>
+      <geometry>
+        <mesh filename="package://m10p_gazebo_sim/models/prius_hybrid/meshes/Hybrid.obj"
+              scale="0.01 0.01 0.005526483"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="laser_link">
+    <inertial>
+      <mass value="0.21"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <inertia ixx="0.000112" ixy="0" ixz="0"
+               iyy="0.000112" iyz="0" izz="0.000168"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+      <material name="lidar_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.04" length="0.04"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="m10p_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_link"/>
+    <!-- Gazebo settles base_link onto the driving surface; z=1.00 keeps
+         the M10P scan centre one metre above that surface. -->
+    <origin xyz="-0.2 0 1.00" rpy="0 0 0"/>
+  </joint>
+
+  <link name="front_camera_link">
+    <visual>
+      <origin xyz="-0.025 0 -0.009"/>
+      <geometry><box size="0.048 0.056 0.022"/></geometry>
+      <material name="camera_housing"><color rgba="0.10 0.10 0.10 1"/></material>
+    </visual>
+  </link>
+  <joint name="windshield_camera_mount" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_camera_link"/>
+    <origin xyz="0.465 0 0.885" rpy="0 -0.031415927 0"/>
+  </joint>
+  <link name="front_camera_optical_frame"/>
+  <joint name="front_camera_optical_joint" type="fixed">
+    <parent link="front_camera_link"/>
+    <child link="front_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.570796327 0 -1.570796327"/>
+  </joint>
+</robot>

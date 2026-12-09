@@ -1,0 +1,30 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="salon">
+    <static>true</static>
+    <link name="link">
+      <collision name='collision_exact_visual_mesh'>
+        <pose>0 -0.90360491 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://salon/meshes/salon.dae</uri>
+          </mesh>
+        </geometry>
+        <surface>
+          <contact><ode/></contact>
+          <friction><ode/><torsional><ode/></torsional></friction>
+          <bounce/>
+        </surface>
+        <max_contacts>10</max_contacts>
+      </collision>
+<visual name="visual">
+        <pose>0 -0.90360491 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://salon/meshes/salon.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

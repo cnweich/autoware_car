@@ -1,0 +1,86 @@
+# Loaded into the simple_nav_planner node's private namespace by
+# simple_nav.launch; every key here maps to ~<key> in the node.
+global_frame: map
+base_frame: base_link
+map_topic: /map
+odom_topic: /odom
+goal_topic: /goal_pose
+scan_topic: /sensing/lidar/front/scan
+cmd_vel_topic: /cmd_vel
+control_rate: 20.0
+max_speed: 5.0
+max_steer: 0.6458
+# CAD geometry is loaded from the 907 model by simple_nav.launch.
+robot_radius: 0.912
+
+# Official hanruihua/RDA-planner MPC + accelerated ADMM parameters.
+# Preview 1.8 seconds of motion so RDA can steer around a return at cruise speed.
+rda_receding: 12
+rda_sample_time: 0.15
+rda_iter_num: 2
+# Keep this at 1 inside a ROS process; Pathos multiprocessing can fork
+# networking threads. The solver is still the upstream RDA ADMM implementation.
+rda_process_num: 1
+rda_accelerated: true
+rda_max_obstacles: 4
+rda_scan_eps: 0.2
+rda_scan_min_samples: 6
+rda_scan_min_extent: 0.10
+# Observe the width of a possible passing corridor before committing to a side.
+rda_scan_max_range: 18.0
+rda_path_resolution: 0.25
+rda_max_linear_accel: 1.0
+rda_max_steer_rate: 0.5
+rda_iter_threshold: 0.2
+rda_slack_gain: 8.0
+rda_max_sd: 0.3
+rda_min_sd: 0.05
+rda_ws: 1.0
+rda_wu: 0.5
+rda_ro1: 200.0
+rda_ro2: 1.0
+# Global-frame low-pass factor for temporally associated scan obstacles.
+rda_obstacle_smoothing: 0.35
+
+# Leave room for map localization error in the physical 0.5 m arrival radius.
+goal_tolerance: 0.30
+# Maximum body heading error for an oriented goal, in radians (5 degrees).
+goal_yaw_tolerance: 0.0872664626
+goal_slowdown_distance: 3.0
+goal_min_speed: 0.15
+goal_progress_timeout: 12.0
+goal_pass_distance: 1.5
+# Road widths are read directly from the Gazebo SDF world. Only elements
+# named road_* are vehicle roads; sandy_path is intentionally excluded.
+road_constraints_enabled: true
+road_world_file: ""
+road_name_prefix: "road_"
+road_reference_frame: odom
+road_edge_margin: 0.3
+# Only applies when the vehicle footprint straddles the asphalt boundary.
+curb_overlap_speed: 0.8
+
+# Hybrid A* searches forward rear-axle motions; the steering limit also bounds the radius.
+path_min_turn_radius: 3.4
+path_corner_resolution: 0.25
+# Target speed at path_min_turn_radius (m/s). Wider bends can use max_speed.
+# Approach speed also accounts for distance to the bend and rda_max_linear_accel.
+corner_speed: 4.3
+corner_lookahead_distance: 8.0
+corner_curvature_threshold: 0.10
+# Execute RDA's first optimized steering command directly. Steering
+# changes are constrained inside the MPC by rda_max_steer_rate.
+# A road prediction remains a hard stop. Replan from the stopped current
+# pose after three consecutive failures so the vehicle does not deadlock.
+road_blocked_replan_cycles: 3
+road_blocked_replan_cooldown: 2.0
+
+virtual_map_resolution: 0.5
+virtual_map_margin: 12.0
+
+# Signed relative to the order of the SDF road points. Other roads are two-way.
+one_way_roads: {road_y_4: -1, road_y_5: 1}
+# West of the flower beds: two southbound lanes. East: two northbound lanes.
+one_way_lane_counts: {road_y_4: 2, road_y_5: 2}
+# Equivalent bicycle angle for curb-constrained lane turns on the 907.
+lane_max_steer: 0.79

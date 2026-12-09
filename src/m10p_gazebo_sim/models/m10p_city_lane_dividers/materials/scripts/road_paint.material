@@ -1,0 +1,12 @@
+material M10PCity/YellowCentreLine
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.90 0.66 0.04
+      diffuse 1.00 0.78 0.06 1
+      depth_bias 4
+    }
+  }
+}

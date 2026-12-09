@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="Lamp Post">
+    <static>true</static>
+    <link name="link">
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://lamp_post/meshes/lamp_post.dae</uri>
+            <scale>3 3 3</scale>
+          </mesh>
+        </geometry>
+      </collision>
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://lamp_post/meshes/lamp_post.dae</uri>
+            <scale>3 3 3</scale>
+          </mesh>
+        </geometry>
+      </visual>
+      <light name="downlight" type="spot">
+        <pose>0 -1.64 8.89 0 0 0</pose>
+        <direction>0 -0.12 -0.992774</direction>
+        <cast_shadows>false</cast_shadows>
+        <diffuse>1.0 0.88 0.74 1</diffuse>
+        <specular>0.08 0.07 0.06 1</specular>
+        <attenuation>
+          <range>23</range>
+          <constant>0.70</constant>
+          <linear>0.018</linear>
+          <quadratic>0.012</quadratic>
+        </attenuation>
+        <spot>
+          <inner_angle>1.26</inner_angle>
+          <outer_angle>2.16</outer_angle>
+          <falloff>1.0</falloff>
+        </spot>
+      </light>
+    </link>
+  </model>
+</sdf>
